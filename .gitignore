@@ -1,0 +1,46 @@
+# ============================================================================
+#  .gitignore for the Division Health Card public repo
+#  Goal: ONLY index.html and .nojekyll should be published to GitHub Pages.
+#  Everything else (build scripts, raw data, secrets) stays on your laptop.
+# ============================================================================
+
+# --- Secrets & publisher (NEVER commit) -------------------------------------
+publish_to_supabase.py
+.env
+*.key
+*service_role*
+
+# --- Build pipeline (generates index.html locally; public never needs it) ---
+build_from_excel.py
+inject_monthly_data.py
+inject_subdiv.py
+build_subdiv_booking.py
+fix_subdiv_visibility.py
+verify_scheme_table.py
+patch_*.py
+
+# --- Raw / internal source data (departmental — do NOT publish) -------------
+*.xlsx
+*.csv
+uploads/
+office_hierarchy.json
+_booking_aggregates.json
+_cm_aggregates.json
+_office_status.json
+_subdiv_booking.json
+_xlsx_perdiv.json
+
+# --- Working clutter --------------------------------------------------------
+verify_*.png
+*.log
+"Division Health Card (Standalone).html"
+"Division Health Card (source).html"
+.claude/
+__pycache__/
+
+# ============================================================================
+#  NOTE: .gitignore does NOT remove files already committed in the past.
+#  If any of the above are ALREADY in your repo history, you must remove them:
+#      git rm --cached <file>
+#  then commit. See the step-by-step in the chat.
+# ============================================================================
